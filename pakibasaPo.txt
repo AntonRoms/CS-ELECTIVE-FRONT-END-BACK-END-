@@ -1,0 +1,2 @@
+ok na ung profile, copy nalang api sa htdocs ng xampp
+saka import yung database safe na yan

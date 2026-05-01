@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 06, 2026 at 09:46 AM
+-- Generation Time: May 01, 2026 at 10:56 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -93,15 +93,22 @@ CREATE TABLE `users` (
   `username` varchar(50) NOT NULL,
   `email` varchar(100) NOT NULL,
   `password` varchar(255) NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `first_name` varchar(100) DEFAULT NULL,
+  `last_name` varchar(100) DEFAULT NULL,
+  `gender` varchar(20) DEFAULT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  `phone` varchar(20) DEFAULT NULL,
+  `dob` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `username`, `email`, `password`, `created_at`) VALUES
-(26, 'John Doe', 'JohnDoe@gmail.com', '$2y$10$BPk8YfQ4sLqGDdUAO3xMaOHxp12kzkxPO6qQmDZK3zYOGqAH0.TiC', '2026-04-05 19:13:21');
+INSERT INTO `users` (`id`, `username`, `email`, `password`, `created_at`, `first_name`, `last_name`, `gender`, `address`, `phone`, `dob`) VALUES
+(26, 'John Doe', 'JohnDoe@gmail.com', '$2y$10$BPk8YfQ4sLqGDdUAO3xMaOHxp12kzkxPO6qQmDZK3zYOGqAH0.TiC', '2026-04-05 19:13:21', NULL, NULL, NULL, NULL, NULL, NULL),
+(28, 'roms', 'romsantonaban@gmail.com', '$2y$10$6aZcqfWlYbB3SDGmZUCCnuSS9KLonZFBmnbhYoYnaaXm66hHlbx72', '2026-04-30 11:23:37', 'Roms ', 'Aban', 'Male', 'Ilwas Subic', '09948076641', '2002-12-14');
 
 --
 -- Indexes for dumped tables
@@ -177,7 +184,7 @@ ALTER TABLE `tenant_details`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
 
 --
 -- Constraints for dumped tables

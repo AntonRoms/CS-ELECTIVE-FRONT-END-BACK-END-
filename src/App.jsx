@@ -7,6 +7,7 @@ import Home from "./pages/home";
 import Login from "./auth/login";
 import Register from "./auth/register";
 import ProtectedRoute from "./protected-route";
+import Profile from "./pages/profile";
 
 function App() {
   const isAuth = localStorage.getItem("isLoggedIn") === "true";
@@ -18,6 +19,7 @@ function App() {
         <Route path="/login" element={isAuth ? <Navigate to="/home" /> : <Login />} />
         <Route path="/register" element={isAuth ? <Navigate to="/home" /> : <Register />} />
         <Route path="/home" element={ <ProtectedRoute> <Home /> </ProtectedRoute>}/>
+        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
       </Routes>
     </BrowserRouter>
   );

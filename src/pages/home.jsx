@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from "react-router-dom";
 import axios from 'axios';
 
 function Home() {
+    const navigate = useNavigate();
     const [dateTime, setDateTime] = useState(new Date());
     const [username, setUsername] = useState('...'); 
 
@@ -62,7 +64,9 @@ function Home() {
             alert("Logout failed. Please try again.");
         }
     };
-
+    const handleProfile = async () => {
+        navigate ("/profile");
+    }
     return (
         <>
             <div className="welcome-container">
@@ -78,12 +82,12 @@ function Home() {
                     </div>
 
                     <div className="header-right">
-                        <div className="profile-section">
+                        <button className="profile-section" onClick={handleProfile}>
                             <div className="prof-pic-container">
                                 <img src="/images/prof_pic.png" alt="Profile" className="prof-pic" />
                             </div>
-                            <span className="profile-label">Profile</span>
-                        </div>
+                            <span Name="profile-label"> Profile </span>
+                        </button>
 
                         <button className="logout-btn" onClick={handleLogout}>
                             Log Out
